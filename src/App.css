@@ -1,0 +1,150 @@
+/* Layout */
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 560px; /* empty left, widgets right */
+  gap: 32px;
+}
+
+.left-blank {
+  min-height: 100vh;
+}
+
+.right-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Surfaces */
+.card-root, .gallery-root {
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+  padding: 16px;
+}
+
+/* Tabs */
+.tab-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: rgba(0,0,0,0.25);
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.tab {
+  background: transparent;
+  color: #cfd4dc;
+  border: none;
+  padding: 12px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+
+.card-surface {
+  margin-top: 16px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.card-content {
+  color: #d8dee9;
+  font-size: 14px;
+  line-height: 1.6;
+  max-height: 180px;
+}
+
+.scrollable {
+  overflow: auto;
+}
+
+/* Gallery */
+.gallery-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gallery-title {
+  font-weight: 600;
+}
+
+.spacer { flex: 1; }
+
+.add-btn {
+  background: #2a2f3a;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #e7ecf3;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: #e7ecf3;
+}
+
+.gallery-surface {
+  margin-top: 16px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 12px;
+  padding: 24px; /* extra room so hover lift is visible */
+}
+
+.thumbs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 240px;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-top: 6px;
+  padding-bottom: 8px;
+  perspective: 900px; /* enable subtle 3D tilt */
+}
+
+.thumb {
+  width: 240px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  scroll-snap-align: start;
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease, z-index 0s;
+  transform-origin: center;
+  will-change: transform;
+  position: relative;
+  filter: grayscale(100%) brightness(0.9) contrast(1.05);
+}
+
+.thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 16px 28px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.12) inset;
+  z-index: 5;
+  filter: grayscale(0) saturate(1.12) brightness(1.02);
+}
+
+/* Responsiveness for >= 768px width already in layout; keep single column below */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
